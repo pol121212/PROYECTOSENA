@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Cuenta - Cacao de los Andes</title>
+    <meta name="description" content="Accede a tu cuenta de Cacao de los Andes. Gestiona tus pedidos, información personal y descubre ofertas exclusivas.">
+    
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cuenta.css">
+</head>
+<body>
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">C</div>
+                    <div class="logo-text">Cacao de los Andes</div>
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="historia.html">Historia</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="cuenta.html" class="active">Mi Cuenta</a></li>
+                    <li>
+                        <div class="cart-icon" id="cartIcon">
+                            🛒
+                            <span class="cart-count" id="cartCount">0</span>
+                        </div>
+                    </li>
+                </ul>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO CUENTA -->
+    <section class="account-hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Mi Cuenta</h1>
+                <p class="hero-subtitle">Accede a tu cuenta para disfrutar de beneficios exclusivos</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PRINCIPAL DE CUENTA -->
+    <section class="account-section">
+        <div class="container">
+            <!-- ESTADO NO LOGUEADO -->
+            <div class="auth-container" id="authContainer">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Iniciar Sesión</button>
+                    <button class="auth-tab" data-tab="register">Registrarse</button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <div class="auth-form active" id="loginForm">
+                    <div class="form-header">
+                        <h2>¡Bienvenido de vuelta!</h2>
+                        <p>Inicia sesión para acceder a tu cuenta</p>
+                    </div>
+
+                    <!-- LOGIN SOCIAL -->
+                    <div class="social-login">
+                        <button class="social-btn google" id="googleLogin">
+                            <span class="social-icon">🔍</span>
+                            Continuar con Google
+                        </button>
+                        <button class="social-btn apple" id="appleLogin">
+                            <span class="social-icon">🍎</span>
+                            Continuar con Apple
+                        </button>
+                    </div>
+
+                    <div class="divider">
+                        <span>o</span>
+                    </div>
+
+                    <!-- FORMULARIO EMAIL -->
+                    <form class="email-form" id="emailLoginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" required placeholder="tu@email.com">
+                            <span class="form-icon">📧</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginPassword">Contraseña</label>
+                            <input type="password" id="loginPassword" required placeholder="Tu contraseña">
+                            <span class="form-icon password-toggle" id="toggleLoginPassword">👁️</span>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkmark"></span>
+                                Recordarme
+                            </label>
+                            <a href="#" class="forgot-password" id="forgotPasswordLink">¿Olvidaste tu contraseña?</a>
+                        </div>
+
+                        <button type="submit" class="auth-submit-btn">
+                            Iniciar Sesión
+                        </button>
+                    </form>
+                </div>
+
+                <!-- REGISTER FORM -->
+                <div class="auth-form" id="registerForm">
+                    <div class="form-header">
+                        <h2>Crear Cuenta</h2>
+                        <p>Únete a nuestra familia del chocolate</p>
+                    </div>
+
+                    <!-- REGISTRO SOCIAL -->
+                    <div class="social-login">
+                        <button class="social-btn google" id="googleRegister">
+                            <span class="social-icon">🔍</span>
+                            Registrarse con Google
+                        </button>
+                        <button class="social-btn apple" id="appleRegister">
+                            <span class="social-icon">🍎</span>
+                            Registrarse con Apple
+                        </button>
+                    </div>
+
+                    <div class="divider">
+                        <span>o</span>
+                    </div>
+
+                    <!-- FORMULARIO REGISTRO -->
+                    <form class="email-form" id="emailRegisterForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="registerFirstName">Nombre</label>
+                                <input type="text" id="registerFirstName" required placeholder="Tu nombre">
+                                <span class="form-icon">👤</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="registerLastName">Apellido</label>
+                                <input type="text" id="registerLastName" required placeholder="Tu apellido">
+                                <span class="form-icon">👤</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerEmail">Email</label>
+                            <input type="email" id="registerEmail" required placeholder="tu@email.com">
+                            <span class="form-icon">📧</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPassword">Contraseña</label>
+                            <input type="password" id="registerPassword" required placeholder="Mínimo 8 caracteres">
+                            <span class="form-icon password-toggle" id="toggleRegisterPassword">👁️</span>
+                            <div class="password-strength" id="passwordStrength"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirmar Contraseña</label>
+                            <input type="password" id="confirmPassword" required placeholder="Confirma tu contraseña">
+                            <span class="form-icon">🔒</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="birthDate">Fecha de Nacimiento</label>
+                            <input type="date" id="birthDate" required>
+                            <small class="form-hint">Para enviarte descuentos especiales en tu cumpleaños 🎂</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="country">País</label>
+                            <select id="country" required>
+                                <option value="">Selecciona tu país</option>
+                                <option value="CO">🇨🇴 Colombia</option>
+                                <option value="US">🇺🇸 Estados Unidos</option>
+                                <option value="CA">🇨🇦 Canadá</option>
+                                <option value="MX">🇲🇽 México</option>
+                                <option value="ES">🇪🇸 España</option>
+                                <option value="FR">🇫🇷 Francia</option>
+                                <option value="DE">🇩🇪 Alemania</option>
+                                <option value="IT">🇮🇹 Italia</option>
+                                <option value="UK">🇬🇧 Reino Unido</option>
+                                <option value="BR">🇧🇷 Brasil</option>
+                                <option value="AR">🇦🇷 Argentina</option>
+                                <option value="CL">🇨🇱 Chile</option>
+                                <option value="PE">🇵🇪 Perú</option>
+                            </select>
+                        </div>
+
+                        <div class="form-checkboxes">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="acceptTerms" required>
+                                <span class="checkmark"></span>
+                                Acepto los <a href="#" id="termsLink">términos y condiciones</a>
+                            </label>
+                            
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="newsletter">
+                                <span class="checkmark"></span>
+                                Quiero recibir ofertas exclusivas y noticias por email
+                            </label>
+                        </div>
+
+                        <button type="submit" class="auth-submit-btn">
+                            Crear Cuenta
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ESTADO LOGUEADO (oculto inicialmente) -->
+            <div class="user-dashboard" id="userDashboard" style="display: none;">
+                <div class="dashboard-header">
+                    <div class="user-welcome">
+                        <div class="user-avatar" id="userAvatar">👤</div>
+                        <div class="user-info">
+                            <h2 id="userName">Usuario</h2>
+                            <p class="user-member-since">Miembro desde <span id="memberSince">2023</span></p>
+                            <div class="user-points">
+                                <span class="points-icon">⭐</span>
+                                <span id="loyaltyPoints">0</span> puntos
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-actions">
+                        <button class="action-btn" id="editProfileBtn">
+                            <span>👤</span> Editar Perfil
+                        </button>
+                        <button class="action-btn logout" id="logoutBtn">
+                            <span>🚪</span> Cerrar Sesión
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NAVEGACIÓN DEL DASHBOARD -->
+                <nav class="dashboard-nav">
+                    <button class="nav-tab active" data-section="overview">Resumen</button>
+                    <button class="nav-tab" data-section="orders">Mis Pedidos</button>
+                    <button class="nav-tab" data-section="favorites">Favoritos</button>
+                    <button class="nav-tab" data-section="addresses">Direcciones</button>
+                    <button class="nav-tab" data-section="rewards">Recompensas</button>
+                    <button class="nav-tab" data-section="settings">Configuración</button>
+                </nav>
+
+                <!-- CONTENIDO DEL DASHBOARD -->
+                <div class="dashboard-content">
+                    <!-- SECCIÓN RESUMEN -->
+                    <div class="dashboard-section active" id="overview">
+                        <div class="overview-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon">📦</div>
+                                <div class="stat-info">
+                                    <h3 id="totalOrders">0</h3>
+                                    <p>Pedidos Totales</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">💰</div>
+                                <div class="stat-info">
+                                    <h3 id="totalSpent">$0</h3>
+                                    <p>Total Gastado</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🍫</div>
+                                <div class="stat-info">
+                                    <h3 id="favoriteChocolate">-</h3>
+                                    <p>Chocolate Favorito</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🎂</div>
+                                <div class="stat-info">
+                                    <h3 id="nextBirthday">-</h3>
+                                    <p>Días hasta tu cumpleaños</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recent-orders">
+                            <h3>Pedidos Recientes</h3>
+                            <div class="orders-list" id="recentOrdersList">
+                                <!-- Los pedidos se cargarán dinámicamente -->
+                            </div>
+                        </div>
+
+                        <div class="recommendations">
+                            <h3>Recomendaciones para ti</h3>
+                            <div class="recommendations-grid" id="recommendationsGrid">
+                                <!-- Las recomendaciones se cargarán dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OTRAS SECCIONES (orders, favorites, addresses, rewards, settings) -->
+                    <!-- Se mantienen igual pero con IDs apropiados -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE RECUPERACIÓN DE CONTRASEÑA -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="closeForgotPasswordModal">&times;</button>
+            <div class="modal-header">
+                <h2>Recuperar Contraseña</h2>
+                <p>Te enviaremos un enlace para restablecer tu contraseña</p>
+            </div>
+            <form class="forgot-password-form" id="forgotPasswordForm">
+                <div class="form-group">
+                    <label for="forgotEmail">Email</label>
+                    <input type="email" id="forgotEmail" required placeholder="tu@email.com">
+                </div>
+                <button type="submit" class="auth-submit-btn">
+                    Enviar Enlace de Recuperación
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cacao de los Andes</h3>
+                    <p>Chocolate artesanal colombiano desde 1940.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📺</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Mi Cuenta</h3>
+                    <ul>
+                        <li><a href="#" class="footer-login-link">Iniciar Sesión</a></li>
+                        <li><a href="#" class="footer-register-link">Crear Cuenta</a></li>
+                        <li><a href="#">Mis Pedidos</a></li>
+                        <li><a href="#">Lista de Deseos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="#">Centro de Ayuda</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Términos de Servicio</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Beneficios</h3>
+                    <div class="benefits-list">
+                        <div class="benefit-item">🎂 Descuento de cumpleaños</div>
+                        <div class="benefit-item">⭐ Programa de puntos</div>
+                        <div class="benefit-item">🚚 Envío gratuito</div>
+                        <div class="benefit-item">🎁 Ofertas exclusivas</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Cacao de los Andes. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/cuenta.js"></script>
+</body>
+</html>

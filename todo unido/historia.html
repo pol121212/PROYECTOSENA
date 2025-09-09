@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Historia - Cacao de los Andes</title>
+    <meta name="description" content="Descubre 85 años de tradición chocolatera. Desde 1940, creando los mejores chocolates artesanales de Colombia.">
+    
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/historia.css">
+</head>
+<body>
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">C</div>
+                    <div class="logo-text">Cacao de los Andes</div>
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="historia.html" class="active">Historia</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="cuenta.html">Mi Cuenta</a></li>
+                    <li>
+                        <div class="cart-icon" onclick="window.location.href='carrito.html'">
+                            🛒
+                            <span class="cart-count" id="cartCount">0</span>
+                        </div>
+                    </li>
+                </ul>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO HISTORIA -->
+    <section class="history-hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">🏆</span>
+                    <span>85 años de tradición</span>
+                </div>
+                <h1 class="hero-title">Nuestra Historia</h1>
+                <p class="hero-subtitle">Un legado de pasión, tradición y excelencia que comenzó en 1940</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">85+</span>
+                        <span class="stat-label">Años</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">4</span>
+                        <span class="stat-label">Generaciones</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Premios</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">25</span>
+                        <span class="stat-label">Países</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator">
+            <div class="scroll-text">Descubre nuestra historia</div>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- INTRODUCCIÓN -->
+    <section class="history-intro">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text">
+                    <h2>Del Corazón de los Andes al Mundo</h2>
+                    <p class="intro-lead">
+                        En 1940, en las montañas de Colombia, nació un sueño: crear el chocolate más puro 
+                        y delicioso del mundo. Desde entonces, hemos sido guardianes de una tradición 
+                        que combina técnicas ancestrales con innovación moderna.
+                    </p>
+                    <p>
+                        Nuestra historia es la de cuatro generaciones de maestros chocolateros, 
+                        campesinos dedicados, y la búsqueda incansable de la perfección en cada grano 
+                        de cacao que transformamos en chocolate.
+                    </p>
+                </div>
+                <div class="intro-image">
+                    <div class="image-frame">
+                        <div class="vintage-photo">📸</div>
+                        <div class="photo-caption">Fundadores, 1940</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTROS DEL TIMELINE -->
+    <section class="timeline-filters">
+        <div class="container">
+            <h2 class="section-title">Explora Nuestra Historia</h2>
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-decade="all">
+                    <span class="tab-icon">📅</span>
+                    <span>Toda la Historia</span>
+                </button>
+                <button class="filter-tab" data-decade="1940s">
+                    <span class="tab-icon">🌱</span>
+                    <span>1940s - Fundación</span>
+                </button>
+                <button class="filter-tab" data-decade="1960s">
+                    <span class="tab-icon">🏭</span>
+                    <span>1960s - Expansión</span>
+                </button>
+                <button class="filter-tab" data-decade="1980s">
+                    <span class="tab-icon">🌟</span>
+                    <span>1980s - Reconocimiento</span>
+                </button>
+                <button class="filter-tab" data-decade="2000s">
+                    <span class="tab-icon">🌍</span>
+                    <span>2000s - Global</span>
+                </button>
+                <button class="filter-tab" data-decade="2020s">
+                    <span class="tab-icon">🚀</span>
+                    <span>2020s - Innovación</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE PRINCIPAL -->
+    <section class="main-timeline">
+        <div class="container">
+            <div class="timeline-container" id="timelineContainer">
+                <!-- Los eventos se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- GENERACIONES -->
+    <section class="generations-section">
+        <div class="container">
+            <h2 class="section-title">Cuatro Generaciones de Maestría</h2>
+            
+            <div class="generations-grid">
+                <div class="generation-card" data-generation="1">
+                    <div class="generation-avatar">👴</div>
+                    <div class="generation-info">
+                        <h3>Primera Generación</h3>
+                        <h4>Don Eduardo Morales (1940-1975)</h4>
+                        <p>Fundador visionario que estableció las bases de nuestra tradición chocolatera. Pionero en técnicas de fermentación que aún utilizamos.</p>
+                        <div class="generation-achievements">
+                            <span class="achievement">Fundación de la empresa</span>
+                            <span class="achievement">Primera receta secreta</span>
+                            <span class="achievement">Técnicas de fermentación</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="generation-card" data-generation="2">
+                    <div class="generation-avatar">👨</div>
+                    <div class="generation-info">
+                        <h3>Segunda Generación</h3>
+                        <h4>Carlos Morales (1975-2005)</h4>
+                        <p>Expandió la empresa más allá de las fronteras colombianas. Introdujo maquinaria moderna sin perder la esencia artesanal.</p>
+                        <div class="generation-achievements">
+                            <span class="achievement">Expansión internacional</span>
+                            <span class="achievement">Primeros premios</span>
+                            <span class="achievement">Modernización</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="generation-card" data-generation="3">
+                    <div class="generation-avatar">👩</div>
+                    <div class="generation-info">
+                        <h3>Tercera Generación</h3>
+                        <h4>María Elena Morales (2005-presente)</h4>
+                        <p>Líder en sostenibilidad y comercio justo. Ha posicionado nuestra marca como símbolo de calidad y responsabilidad social.</p>
+                        <div class="generation-achievements">
+                            <span class="achievement">Comercio justo</span>
+                            <span class="achievement">Certificaciones</span>
+                            <span class="achievement">Sostenibilidad</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="generation-card" data-generation="4">
+                    <div class="generation-avatar">👨‍💼</div>
+                    <div class="generation-info">
+                        <h3>Cuarta Generación</h3>
+                        <h4>Andrés Morales (2020-presente)</h4>
+                        <p>La nueva generación que combina tradición familiar con innovación tecnológica y presencia digital global.</p>
+                        <div class="generation-achievements">
+                            <span class="achievement">E-commerce global</span>
+                            <span class="achievement">Innovación digital</span>
+                            <span class="achievement">Nuevos mercados</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREMIOS Y RECONOCIMIENTOS -->
+    <section class="awards-section">
+        <div class="container">
+            <h2 class="section-title">Reconocimientos Internacionales</h2>
+            <p class="section-subtitle">Más de 50 premios que avalan nuestra calidad y excelencia</p>
+            
+            <div class="awards-showcase">
+                <div class="awards-carousel" id="awardsCarousel">
+                    <!-- Premios se cargarán dinámicamente -->
+                </div>
+                
+                <div class="carousel-controls">
+                    <button class="carousel-btn prev" id="prevAward">←</button>
+                    <button class="carousel-btn next" id="nextAward">→</button>
+                </div>
+            </div>
+            
+            <!-- Estadísticas de premios -->
+            <div class="awards-stats">
+                <div class="award-stat">
+                    <span class="stat-number">15</span>
+                    <span class="stat-label">Medallas de Oro</span>
+                </div>
+                <div class="award-stat">
+                    <span class="stat-number">20</span>
+                    <span class="stat-label">Premios Internacionales</span>
+                </div>
+                <div class="award-stat">
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">Certificaciones</span>
+                </div>
+                <div class="award-stat">
+                    <span class="stat-number">12</span>
+                    <span class="stat-label">Países Reconocen</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESO ARTESANAL -->
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title">Nuestro Proceso Artesanal</h2>
+            <p class="section-subtitle">85 años perfeccionando cada paso del proceso</p>
+            
+            <div class="process-steps">
+                <div class="process-step" data-step="1">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <div class="step-icon">🌱</div>
+                        <h3>Selección del Cacao</h3>
+                        <p>Elegimos cuidadosamente los mejores granos de cacao de las regiones andinas de Colombia.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step" data-step="2">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <div class="step-icon">🍃</div>
+                        <h3>Fermentación Tradicional</h3>
+                        <p>Proceso de fermentación de 6 días usando técnicas ancestrales preservadas desde 1940.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step" data-step="3">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <div class="step-icon">☀️</div>
+                        <h3>Secado Natural</h3>
+                        <p>Secado al sol durante 10-12 días en las montañas andinas, aprovechando el clima único.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step" data-step="4">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <div class="step-icon">🔥</div>
+                        <h3>Tostado Artesanal</h3>
+                        <p>Tostado a temperaturas controladas para desarrollar los sabores únicos de cada origen.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step" data-step="5">
+                    <div class="step-number">05</div>
+                    <div class="step-content">
+                        <div class="step-icon">⚙️</div>
+                        <h3>Molienda y Conchado</h3>
+                        <p>Molienda suave y conchado de hasta 72 horas para obtener la textura perfecta.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step" data-step="6">
+                    <div class="step-number">06</div>
+                    <div class="step-content">
+                        <div class="step-icon">🍫</div>
+                        <h3>Templado y Moldeado</h3>
+                        <p>Templado manual y moldeado en formas tradicionales para crear cada barra de chocolate.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOSTENIBILIDAD -->
+    <section class="sustainability-section">
+        <div class="container">
+            <div class="sustainability-content">
+                <div class="sustainability-text">
+                    <h2>Compromiso con la Sostenibilidad</h2>
+                    <p class="sustainability-lead">
+                        Desde nuestros inicios, hemos entendido que el verdadero chocolate premium 
+                        solo es posible cuando cuidamos la tierra, las comunidades y las futuras generaciones.
+                    </p>
+                    
+                    <div class="sustainability-pillars">
+                        <div class="pillar">
+                            <div class="pillar-icon">🌱</div>
+                            <h4>Cultivo Responsable</h4>
+                            <p>Trabajamos directamente con 200+ familias campesinas, garantizando prácticas agrícolas sostenibles.</p>
+                        </div>
+                        
+                        <div class="pillar">
+                            <div class="pillar-icon">🤝</div>
+                            <h4>Comercio Justo</h4>
+                            <p>Pagamos precios justos y ofrecemos programas de capacitación y desarrollo comunitario.</p>
+                        </div>
+                        
+                        <div class="pillar">
+                            <div class="pillar-icon">♻️</div>
+                            <h4>Cero Desperdicio</h4>
+                            <p>El 95% de nuestros subproductos se reutilizan para compost, biocombustibles y artesanías.</p>
+                        </div>
+                        
+                        <div class="pillar">
+                            <div class="pillar-icon">🌍</div>
+                            <h4>Carbono Neutral</h4>
+                            <p>Desde 2020, somos una empresa carbono neutral con proyectos de reforestación activos.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sustainability-stats">
+                    <div class="stat-card green">
+                        <div class="stat-icon">🌳</div>
+                        <div class="stat-number">50,000</div>
+                        <div class="stat-label">Árboles Plantados</div>
+                    </div>
+                    
+                    <div class="stat-card green">
+                        <div class="stat-icon">👨‍🌾</div>
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Familias Beneficiadas</div>
+                    </div>
+                    
+                    <div class="stat-card green">
+                        <div class="stat-icon">💧</div>
+                        <div class="stat-number">40%</div>
+                        <div class="stat-label">Menos Agua Usada</div>
+                    </div>
+                    
+                    <div class="stat-card green">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Empaque Reciclable</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS HISTÓRICOS -->
+    <section class="historical-testimonials">
+        <div class="container">
+            <h2 class="section-title">Voces de la Historia</h2>
+            
+            <div class="testimonials-timeline">
+                <div class="testimonial-item" data-year="1952">
+                    <div class="testimonial-year">1952</div>
+                    <div class="testimonial-content">
+                        <blockquote>
+                            "El chocolate de Eduardo tiene un sabor que no he probado en ninguna otra parte. 
+                            Es como si pudiera saborear las montañas de Colombia en cada bocado."
+                        </blockquote>
+                        <cite>— Jean-Baptiste Leclerc, Chef Francés</cite>
+                    </div>
+                </div>
+                
+                <div class="testimonial-item" data-year="1987">
+                    <div class="testimonial-year">1987</div>
+                    <div class="testimonial-content">
+                        <blockquote>
+                            "Cacao de los Andes ha logrado lo imposible: mantener la tradición artesanal 
+                            mientras alcanza estándares internacionales de calidad."
+                        </blockquote>
+                        <cite>— Robert Mitchell, International Chocolate Awards</cite>
+                    </div>
+                </div>
+                
+                <div class="testimonial-item" data-year="2015">
+                    <div class="testimonial-year">2015</div>
+                    <div class="testimonial-content">
+                        <blockquote>
+                            "Una empresa que entiende que el verdadero lujo viene del respeto por 
+                            la tierra y las comunidades. Su chocolate es poesía hecha realidad."
+                        </blockquote>
+                        <cite>— Sofia Moretti, Sommelier de Chocolate</cite>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="history-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Continúa Siendo Parte de Nuestra Historia</h2>
+                <p>85 años después, seguimos escribiendo nuestra historia con cada cliente que elige nuestro chocolate.</p>
+                
+                <div class="cta-actions">
+                    <a href="productos.html" class="cta-button primary">
+                        <span>Explora Nuestros Chocolates</span>
+                        <span class="btn-icon">🍫</span>
+                    </a>
+                    <a href="cuenta.html" class="cta-button secondary">
+                        <span>Únete a Nuestra Familia</span>
+                        <span class="btn-icon">❤️</span>
+                    </a>
+                </div>
+                
+                <div class="cta-promise">
+                    <div class="promise-icon">🌟</div>
+                    <p>Cada compra apoya a familias campesinas colombianas y preserva 85 años de tradición chocolatera</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cacao de los Andes</h3>
+                    <p>85 años de tradición chocolatera colombiana. Desde 1940, del corazón de los Andes al mundo.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📺</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Nuestra Historia</h3>
+                    <ul>
+                        <li><a href="#" data-decade="1940s">Fundación (1940s)</a></li>
+                        <li><a href="#" data-decade="1960s">Expansión (1960s)</a></li>
+                        <li><a href="#" data-decade="1980s">Reconocimiento</a></li>
+                        <li><a href="#" data-decade="2000s">Era Global</a></li>
+                        <li><a href="#" data-decade="2020s">Innovación</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Sostenibilidad</h3>
+                    <ul>
+                        <li><a href="#">Comercio Justo</a></li>
+                        <li><a href="#">Cultivo Responsable</a></li>
+                        <li><a href="#">Carbono Neutral</a></li>
+                        <li><a href="#">Comunidades</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <div class="contact-info">
+                        <p>📍 Hacienda Los Andes, Huila, Colombia</p>
+                        <p>📞 +57 1 234-5678</p>
+                        <p>📧 historia@cacaoandes.com</p>
+                        <div class="heritage-badge">
+                            <span class="badge-icon">🏛️</span>
+                            <span>Patrimonio Cultural Colombiano</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 1940-2025 Cacao de los Andes. 85 años de tradición chocolatera. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/historia.js"></script>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - Cacao de los Andes</title>
+    <meta name="description" content="Finaliza tu compra de chocolates premium colombianos. Envíos internacionales y múltiples opciones de pago.">
+    
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/carrito.css">
+</head>
+<body>
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">C</div>
+                    <div class="logo-text">Cacao de los Andes</div>
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="historia.html">Historia</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="cuenta.html">Mi Cuenta</a></li>
+                    <li>
+                        <div class="cart-icon active" id="cartIcon">
+                            🛒
+                            <span class="cart-count" id="cartCount">0</span>
+                        </div>
+                    </li>
+                </ul>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BREADCRUMB -->
+    <section class="breadcrumb-section">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">Inicio</a> > 
+                <a href="productos.html">Productos</a> > 
+                <span>Carrito</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- CARRITO PRINCIPAL -->
+    <section class="cart-section">
+        <div class="container">
+            <div class="cart-header">
+                <h1 class="cart-title">Tu Carrito de Compras</h1>
+                <div class="cart-step-indicator">
+                    <div class="step active">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Carrito</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Envío</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Pago</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-content">
+                <!-- CARRITO VACÍO -->
+                <div class="empty-cart" id="emptyCart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <h2>Tu carrito está vacío</h2>
+                    <p>¡Descubre nuestros deliciosos chocolates artesanales!</p>
+                    <a href="productos.html" class="continue-shopping-btn">Explorar Productos</a>
+                </div>
+
+                <!-- CARRITO CON PRODUCTOS -->
+                <div class="cart-with-items" id="cartWithItems">
+                    <div class="cart-main">
+                        <!-- ITEMS DEL CARRITO -->
+                        <div class="cart-items" id="cartItems">
+                            <!-- Los items se cargarán dinámicamente -->
+                        </div>
+
+                        <!-- CUPONES -->
+                        <div class="coupon-section">
+                            <h3>¿Tienes un cupón de descuento?</h3>
+                            <div class="coupon-form">
+                                <input type="text" id="couponInput" placeholder="Código de cupón">
+                                <button class="coupon-btn" id="applyCouponBtn">Aplicar</button>
+                            </div>
+                            <div class="coupon-message" id="couponMessage"></div>
+                        </div>
+
+                        <!-- EMPAQUE REGALO -->
+                        <div class="gift-wrap-section">
+                            <h3>Empaque Regalo</h3>
+                            <div class="gift-options">
+                                <label class="gift-option">
+                                    <input type="radio" name="giftWrap" value="none" checked>
+                                    <span class="gift-option-content">
+                                        <span class="gift-icon">📦</span>
+                                        <span class="gift-info">
+                                            <strong>Sin empaque regalo</strong>
+                                            <small>Empaque estándar - Gratis</small>
+                                        </span>
+                                    </span>
+                                </label>
+                                
+                                <label class="gift-option">
+                                    <input type="radio" name="giftWrap" value="basic">
+                                    <span class="gift-option-content">
+                                        <span class="gift-icon">🎁</span>
+                                        <span class="gift-info">
+                                            <strong>Empaque Regalo Básico</strong>
+                                            <small>Papel dorado + moño - $5 USD</small>
+                                        </span>
+                                    </span>
+                                </label>
+                                
+                                <label class="gift-option">
+                                    <input type="radio" name="giftWrap" value="premium">
+                                    <span class="gift-option-content">
+                                        <span class="gift-icon">💝</span>
+                                        <span class="gift-info">
+                                            <strong>Empaque Premium</strong>
+                                            <small>Caja de madera + tarjeta personalizada - $15 USD</small>
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                            
+                            <div class="gift-message" id="giftMessage">
+                                <label for="giftNoteInput">Mensaje personalizado (opcional)</label>
+                                <textarea id="giftNoteInput" placeholder="Escribe tu mensaje aquí..." rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RESUMEN DEL PEDIDO -->
+                    <div class="cart-sidebar">
+                        <div class="order-summary">
+                            <h3>Resumen del Pedido</h3>
+                            
+                            <!-- SELECTOR DE MONEDA -->
+                            <div class="currency-selector">
+                                <label>Moneda:</label>
+                                <select id="currencySelect">
+                                    <option value="usd">🇺🇸 USD - Dólar</option>
+                                    <option value="eur">🇪🇺 EUR - Euro</option>
+                                    <option value="cop">🇨🇴 COP - Peso Colombiano</option>
+                                </select>
+                            </div>
+
+                            <!-- CÁLCULOS -->
+                            <div class="price-breakdown">
+                                <div class="price-row">
+                                    <span>Subtotal (<span id="itemCount">0</span> productos)</span>
+                                    <span id="subtotal">$0.00</span>
+                                </div>
+                                <div class="price-row" id="discountRow">
+                                    <span>Descuento</span>
+                                    <span id="discount" class="discount-amount">-$0.00</span>
+                                </div>
+                                <div class="price-row" id="giftWrapRow">
+                                    <span>Empaque regalo</span>
+                                    <span id="giftWrapCost">$0.00</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Envío</span>
+                                    <span id="shippingCost">Calculando...</span>
+                                </div>
+                                <div class="price-row total-row">
+                                    <span>Total</span>
+                                    <span id="totalAmount">$0.00</span>
+                                </div>
+                            </div>
+
+                            <!-- CALCULADORA DE ENVÍOS -->
+                            <div class="shipping-calculator">
+                                <h4>Calcular Envío</h4>
+                                <div class="country-selector">
+                                    <label>País de destino:</label>
+                                    <select id="shippingCountry">
+                                        <option value="">Selecciona un país</option>
+                                        <option value="CO" data-flag="🇨🇴">Colombia</option>
+                                        <option value="US" data-flag="🇺🇸">Estados Unidos</option>
+                                        <option value="CA" data-flag="🇨🇦">Canadá</option>
+                                        <option value="MX" data-flag="🇲🇽">México</option>
+                                        <option value="ES" data-flag="🇪🇸">España</option>
+                                        <option value="FR" data-flag="🇫🇷">Francia</option>
+                                        <option value="DE" data-flag="🇩🇪">Alemania</option>
+                                        <option value="IT" data-flag="🇮🇹">Italia</option>
+                                        <option value="UK" data-flag="🇬🇧">Reino Unido</option>
+                                        <option value="JP" data-flag="🇯🇵">Japón</option>
+                                        <option value="AU" data-flag="🇦🇺">Australia</option>
+                                        <option value="BR" data-flag="🇧🇷">Brasil</option>
+                                        <option value="AR" data-flag="🇦🇷">Argentina</option>
+                                        <option value="CL" data-flag="🇨🇱">Chile</option>
+                                        <option value="PE" data-flag="🇵🇪">Perú</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="shipping-options" id="shippingOptions">
+                                    <label class="shipping-option">
+                                        <input type="radio" name="shippingMethod" value="standard">
+                                        <span class="shipping-option-content">
+                                            <strong>Envío Estándar</strong>
+                                            <small>7-14 días hábiles</small>
+                                        </span>
+                                        <span class="shipping-price" id="standardPrice">$0</span>
+                                    </label>
+                                    
+                                    <label class="shipping-option">
+                                        <input type="radio" name="shippingMethod" value="express">
+                                        <span class="shipping-option-content">
+                                            <strong>Envío Express</strong>
+                                            <small>3-5 días hábiles</small>
+                                        </span>
+                                        <span class="shipping-price" id="expressPrice">$0</span>
+                                    </label>
+                                    
+                                    <label class="shipping-option">
+                                        <input type="radio" name="shippingMethod" value="priority">
+                                        <span class="shipping-option-content">
+                                            <strong>Envío Prioritario</strong>
+                                            <small>1-2 días hábiles</small>
+                                        </span>
+                                        <span class="shipping-price" id="priorityPrice">$0</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- BOTONES DE ACCIÓN -->
+                            <div class="cart-actions">
+                                <button class="checkout-btn" id="checkoutBtn">
+                                    Proceder al Pago
+                                </button>
+                                <button class="continue-shopping" id="continueShoppingBtn">
+                                    Continuar Comprando
+                                </button>
+                            </div>
+
+                            <!-- MÉTODOS DE PAGO -->
+                            <div class="payment-methods">
+                                <h4>Métodos de Pago Aceptados</h4>
+                                <div class="payment-icons">
+                                    <span class="payment-icon" title="PayPal">💳</span>
+                                    <span class="payment-icon" title="Stripe">💰</span>
+                                    <span class="payment-icon" title="Visa">🏧</span>
+                                    <span class="payment-icon" title="Mastercard">💳</span>
+                                    <span class="payment-icon" title="American Express">💎</span>
+                                </div>
+                            </div>
+
+                            <!-- GARANTÍAS -->
+                            <div class="guarantees">
+                                <div class="guarantee-item">
+                                    <span class="guarantee-icon">🔒</span>
+                                    <span>Pago 100% Seguro</span>
+                                </div>
+                                <div class="guarantee-item">
+                                    <span class="guarantee-icon">📦</span>
+                                    <span>Envío Asegurado</span>
+                                </div>
+                                <div class="guarantee-item">
+                                    <span class="guarantee-icon">↩️</span>
+                                    <span>30 días para devolver</span>
+                                </div>
+                                <div class="guarantee-item">
+                                    <span class="guarantee-icon">🌱</span>
+                                    <span>100% Sostenible</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS RELACIONADOS -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">También te puede interesar</h2>
+            <div class="related-grid" id="relatedProducts">
+                <!-- Productos relacionados se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE CHECKOUT -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="closeCheckoutModal">&times;</button>
+            <div class="checkout-steps">
+                <!-- PASO 2: INFORMACIÓN DE ENVÍO -->
+                <div class="checkout-step active" id="shippingStep">
+                    <h2>Información de Envío</h2>
+                    <form class="shipping-form" id="shippingForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="firstName">Nombre *</label>
+                                <input type="text" id="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Apellido *</label>
+                                <input type="text" id="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Teléfono *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address1">Dirección *</label>
+                            <input type="text" id="address1" placeholder="Calle, número" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address2">Dirección 2 (opcional)</label>
+                            <input type="text" id="address2" placeholder="Apartamento, suite, etc.">
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="city">Ciudad *</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="postalCode">Código Postal *</label>
+                                <input type="text" id="postalCode" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="backToCartBtn">Volver al Carrito</button>
+                            <button type="submit" class="btn-primary">Continuar al Pago</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- PASO 3: PAGO -->
+                <div class="checkout-step" id="paymentStep">
+                    <h2>Información de Pago</h2>
+                    
+                    <!-- RESUMEN FINAL -->
+                    <div class="order-final-summary">
+                        <h3>Resumen Final</h3>
+                        <div id="finalOrderSummary"></div>
+                    </div>
+                    
+                    <!-- MÉTODOS DE PAGO -->
+                    <div class="payment-methods-section">
+                        <h3>Selecciona tu método de pago</h3>
+                        
+                        <div class="payment-method-options">
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="paypal" checked>
+                                <span class="payment-method-content">
+                                    <span class="payment-icon">💙</span>
+                                    <span class="payment-info">
+                                        <strong>PayPal</strong>
+                                        <small>Pago seguro con tu cuenta PayPal</small>
+                                    </span>
+                                </span>
+                            </label>
+                            
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="stripe">
+                                <span class="payment-method-content">
+                                    <span class="payment-icon">💳</span>
+                                    <span class="payment-info">
+                                        <strong>Tarjeta de Crédito/Débito</strong>
+                                        <small>Procesado por Stripe</small>
+                                    </span>
+                                </span>
+                            </label>
+                        </div>
+                        
+                        <!-- FORMULARIO DE TARJETA (STRIPE) -->
+                        <div class="card-form" id="cardForm">
+                            <div class="form-group">
+                                <label for="cardNumber">Número de Tarjeta</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="cardExpiry">MM/YY</label>
+                                    <input type="text" id="cardExpiry" placeholder="12/25" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cardCvc">CVC</label>
+                                    <input type="text" id="cardCvc" placeholder="123" maxlength="4">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cardName">Nombre en la Tarjeta</label>
+                                <input type="text" id="cardName" placeholder="Como aparece en la tarjeta">
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="backToShippingBtn">Volver</button>
+                            <button type="button" class="btn-primary checkout-final" id="completeOrderBtn">
+                                Completar Pedido - <span id="finalTotal">$0.00</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMACIÓN -->
+    <div class="success-modal" id="successModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="success-content">
+                <div class="success-icon">✅</div>
+                <h2>¡Pedido Confirmado!</h2>
+                <p>Hemos recibido tu pedido y comenzaremos a prepararlo inmediatamente.</p>
+                
+                <div class="order-info">
+                    <div class="order-number">
+                        <strong>Número de Pedido: #<span id="orderNumber"></span></strong>
+                    </div>
+                    <div class="order-email">
+                        Te enviaremos los detalles a: <strong id="orderEmail"></strong>
+                    </div>
+                </div>
+                
+                <div class="next-steps">
+                    <h3>Próximos Pasos:</h3>
+                    <ul>
+                        <li>📧 Recibirás un email de confirmación</li>
+                        <li>📦 Preparación del pedido: 1-2 días</li>
+                        <li>🚚 Envío según método seleccionado</li>
+                        <li>📱 Tracking por email y SMS</li>
+                    </ul>
+                </div>
+                
+                <div class="success-actions">
+                    <button class="btn-primary" id="goToHomeBtn">Volver al Inicio</button>
+                    <button class="btn-secondary" id="continueShoppingBtn2">Seguir Comprando</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cacao de los Andes</h3>
+                    <p>Chocolate artesanal colombiano desde 1940.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📺</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Compras</h3>
+                    <ul>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="#">Guía de Compra</a></li>
+                        <li><a href="#">Envíos</a></li>
+                        <li><a href="#">Devoluciones</a></li>
+                        <li><a href="#">Términos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="#">Centro de Ayuda</a></li>
+                        <li><a href="#">Contacto</a></li>
+                        <li><a href="#">Chat en Vivo</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Seguridad</h3>
+                    <div class="security-badges">
+                        <div class="security-badge">🔒 SSL</div>
+                        <div class="security-badge">✅ Verified</div>
+                        <div class="security-badge">🛡️ Secure</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Cacao de los Andes. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/carrito.js"></script>
+</body>
+</html>

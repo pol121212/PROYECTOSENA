@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Cacao de los Andes</title>
+    <meta name="description" content="Descubre nuestra colección premium de chocolates artesanales colombianos. Filtros por origen, porcentaje de cacao y premios internacionales.">
+    
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/productos.css">
+</head>
+<body>
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">C</div>
+                    <div class="logo-text">Cacao de los Andes</div>
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html" class="active">Productos</a></li>
+                    <li><a href="historia.html">Historia</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="cuenta.html">Mi Cuenta</a></li>
+                    <li>
+                        <div class="cart-icon" onclick="window.location.href='carrito.html'">
+                            🛒
+                            <span class="cart-count" id="cartCount">0</span>
+                        </div>
+                    </li>
+                </ul>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO PRODUCTOS -->
+    <section class="products-hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Nuestra Colección Premium</h1>
+                <p class="hero-subtitle">Chocolates artesanales elaborados con el mejor cacao colombiano</p>
+                <div class="breadcrumb">
+                    <a href="index.html">Inicio</a> > <span>Productos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label>Porcentaje de Cacao</label>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all" data-type="percentage">Todos</button>
+                        <button class="filter-btn" data-filter="70" data-type="percentage">70%</button>
+                        <button class="filter-btn" data-filter="85" data-type="percentage">85%</button>
+                        <button class="filter-btn" data-filter="blanco" data-type="percentage">Blanco</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Región de Origen</label>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all" data-type="origin">Todas</button>
+                        <button class="filter-btn" data-filter="huila" data-type="origin">Huila</button>
+                        <button class="filter-btn" data-filter="santander" data-type="origin">Santander</button>
+                        <button class="filter-btn" data-filter="amazonas" data-type="origin">Amazonas</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Premios</label>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all" data-type="awards">Todos</button>
+                        <button class="filter-btn" data-filter="award" data-type="awards">🏆 Premiados</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Ordenar por</label>
+                    <select class="sort-select" id="sortSelect">
+                        <option value="name">Nombre A-Z</option>
+                        <option value="price-low">Precio: Menor a Mayor</option>
+                        <option value="price-high">Precio: Mayor a Menor</option>
+                        <option value="percentage">% Cacao</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="results-info">
+                <span id="resultsCount">12 productos encontrados</span>
+                <button class="clear-filters" id="clearFilters">Limpiar filtros</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS GRID -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+                <!-- Productos de ejemplo -->
+                <div class="product-card">
+                    <div class="product-image" data-emoji="🍫">
+                        <div class="product-badges">
+                            <span class="badge award">🏆 Premiado</span>
+                            <span class="badge organic">🌱 Orgánico</span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chocolate Huila 70%</h3>
+                        <div class="product-origin">Región: Huila</div>
+                        <p class="product-description">Chocolate intenso con notas de frutos rojos y nueces.</p>
+                        <span class="product-percentage">70% Cacao</span>
+                        <div class="product-prices">
+                            <div class="price usd">$12.99</div>
+                            <div class="price eur">€11.50</div>
+                            <div class="price cop">$49.900</div>
+                        </div>
+                        <button class="add-to-cart">Agregar al Carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image" data-emoji="🍫">
+                        <div class="product-badges">
+                            <span class="badge new">Nuevo</span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chocolate Santander 85%</h3>
+                        <div class="product-origin">Región: Santander</div>
+                        <p class="product-description">Intenso y amargo con notas cítricas y de cacao puro.</p>
+                        <span class="product-percentage">85% Cacao</span>
+                        <div class="product-prices">
+                            <div class="price usd">$14.99</div>
+                            <div class="price eur">€13.20</div>
+                            <div class="price cop">$57.900</div>
+                        </div>
+                        <button class="add-to-cart">Agregar al Carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image" data-emoji="🍫">
+                        <div class="product-badges">
+                            <span class="badge award">🏆 Premiado</span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chocolate Blanco Amazonas</h3>
+                        <div class="product-origin">Región: Amazonas</div>
+                        <p class="product-description">Cremoso y dulce con notas de vainilla y caramelo.</p>
+                        <span class="product-percentage">Chocolate Blanco</span>
+                        <div class="product-prices">
+                            <div class="price usd">$11.99</div>
+                            <div class="price eur">€10.60</div>
+                            <div class="price cop">$45.900</div>
+                        </div>
+                        <button class="add-to-cart">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PAGINACIÓN -->
+            <div class="pagination" id="pagination">
+                <button class="page-btn" data-page="prev">← Anterior</button>
+                <div class="page-numbers">
+                    <span class="page-number active">1</span>
+                    <span class="page-number">2</span>
+                    <span class="page-number">3</span>
+                </div>
+                <button class="page-btn" data-page="next">Siguiente →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cacao de los Andes</h3>
+                    <p>Chocolate artesanal colombiano desde 1940.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📺</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Productos</h3>
+                    <ul>
+                        <li><a href="#" onclick="filterProducts('70', 'percentage')">Chocolate Negro</a></li>
+                        <li><a href="#" onclick="filterProducts('85', 'percentage')">Chocolate Intenso</a></li>
+                        <li><a href="#" onclick="filterProducts('blanco', 'percentage')">Chocolate Blanco</a></li>
+                        <li><a href="#" onclick="filterProducts('award', 'awards')">Premios Especiales</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="#">Guía de Compra</a></li>
+                        <li><a href="#">Envíos</a></li>
+                        <li><a href="#">Devoluciones</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>📍 Bogotá, Colombia</p>
+                    <p>📞 +57 1 234-5678</p>
+                    <p>📧 hola@cacaoandes.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Cacao de los Andes. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/productos.js"></script>
+</body>
+</html>
