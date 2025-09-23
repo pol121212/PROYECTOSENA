@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Cacao de los Andes</title>
+    <meta name="description" content="Contáctanos para conocer más sobre nuestros productos de chocolate premium. Estamos aquí para atenderte.">
+    
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/contactos.css">
+</head>
+<body>
+    <!-- Fondo animado de chocolate -->
+    <div class="chocolate-background">
+        <div class="choco-wave choco-wave-1"></div>
+        <div class="choco-wave choco-wave-2"></div>
+        <div class="choco-wave choco-wave-3"></div>
+        <div class="choco-drip choco-drip-1"></div>
+        <div class="choco-drip choco-drip-2"></div>
+        <div class="choco-drip choco-drip-3"></div>
+        <div class="choco-bubbles"></div>
+        
+        <!-- Imágenes de chocolate flotantes -->
+        <div class="floating-choco floating-choco-1">🍫</div>
+        <div class="floating-choco floating-choco-2">🍪</div>
+        <div class="floating-choco floating-choco-3">🍬</div>
+        <div class="floating-choco floating-choco-4">🥮</div>
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">C</div>
+                    <div class="logo-text">Cacao de los Andes</div>
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="historia.html">Historia</a></li>
+                    <li><a href="contactos.html" class="active">Contacto</a></li>
+                    <li><a href="cuenta.html">Mi Cuenta</a></li>
+                    <li>
+                        <div class="cart-icon" onclick="window.location.href='carrito.html'">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </div>
+                    </li>
+                </ul>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO CONTACTO -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Contáctanos</h1>
+                <p class="hero-subtitle">Estamos aquí para responder todas tus preguntas sobre nuestros productos de chocolate premium</p>
+                <div class="breadcrumb">
+                    <a href="index.html">Inicio</a> > <span>Contacto</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN INFORMACIÓN DE CONTACTO -->
+    <section class="contact-info">
+        <div class="container">
+            <div class="section-header">
+                <h2>¿En qué podemos ayudarte?</h2>
+                <p>Ponte en contacto con nosotros a través de cualquiera de estos medios</p>
+            </div>
+            
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Visítanos</h3>
+                    <p>Calle del Cacao #123<br>Bogotá, Colombia</p>
+                    <a href="https://maps.google.com" target="_blank" class="btn-link">Ver en mapa <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Llámanos</h3>
+                    <p>+57 1 234-5678<br>Lun-Vie: 8:00am - 6:00pm</p>
+                    <a href="tel:+5712345678" class="btn-link">Llamar ahora <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Escríbenos</h3>
+                    <p>hola@cacaoandes.com<br>info@cacaoandes.com</p>
+                    <a href="mailto:hola@cacaoandes.com" class="btn-link">Enviar email <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Chat en vivo</h3>
+                    <p>Disponible 24/7<br>Asistencia inmediata</p>
+                    <button class="btn-link" id="openChat">Iniciar chat <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN FORMULARIO DE CONTACTO -->
+    <section class="contact-form-section">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-info">
+                    <h2>Envíanos un mensaje</h2>
+                    <p>Completa el formulario y nos pondremos en contacto contigo en menos de 24 horas.</p>
+                    
+                    <div class="form-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Respuesta rápida garantizada</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Atención personalizada</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Asesoramiento especializado</span>
+                        </div>
+                    </div>
+                    
+                    <div class="social-contact">
+                        <h3>Síguenos en redes sociales</h3>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nombre completo *</label>
+                            <input type="text" id="name" name="name" required>
+                            <span class="error-message" id="nameError"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Correo electrónico *</label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Teléfono</label>
+                            <input type="tel" id="phone" name="phone">
+                            <span class="error-message" id="phoneError"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Asunto *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Selecciona un asunto</option>
+                                <option value="consulta">Consulta general</option>
+                                <option value="pedido">Información de pedidos</option>
+                                <option value="producto">Información de productos</option>
+                                <option value="distribucion">Oportunidades de distribución</option>
+                                <option value="eventos">Eventos y catas</option>
+                                <option value="otros">Otros</option>
+                            </select>
+                            <span class="error-message" id="subjectError"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensaje *</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
+                            <span class="error-message" id="messageError"></span>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="newsletter" name="newsletter">
+                            <label for="newsletter">Deseo recibir información sobre nuevos productos y promociones</label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-full">Enviar mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN MAPA -->
+    <section class="map-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nuestra ubicación</h2>
+                <p>Visita nuestra tienda física en el corazón de Bogotá</p>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p>Mapa interactivo de Google Maps</p>
+                    <a href="https://maps.google.com" target="_blank" class="btn">Abrir en Google Maps</a>
+                </div>
+                
+                <div class="location-info">
+                    <h3>Tienda Principal Cacao de los Andes</h3>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Dirección:</strong>
+                            <p>Calle del Cacao #123, Bogotá, Colombia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Horario de atención:</strong>
+                            <p>Lunes a Viernes: 8:00am - 6:00pm</p>
+                            <p>Sábados: 9:00am - 2:00pm</p>
+                            <p>Domingos: Cerrado</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-car"></i>
+                        <div>
+                            <strong>Estacionamiento:</strong>
+                            <p>Disponible en el centro comercial contiguo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PREGUNTAS FRECUENTES -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Preguntas frecuentes</h2>
+                <p>Resolvemos tus dudas más comunes sobre nuestros productos y servicios</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>¿Hacen envíos a todo el país?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, realizamos envíos a toda Colombia. El tiempo de entrega varía según la ubicación, generalmente entre 2-5 días hábiles. Para envíos express contáctanos directamente.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>¿Ofrecen muestras de sus productos?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, ofrecemos kits de degustación con muestras de nuestros chocolates más populares. Puedes solicitarlo a través de nuestro formulario de contacto seleccionando "Información de productos".</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>¿Sus productos son aptos para celíacos?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>La mayoría de nuestros chocolates no contienen gluten. Sin embargo, algunos productos con ingredientes especiales pueden contener trazas. Consulta la información específica de cada producto o contáctanos para mayor seguridad.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>¿Realizan eventos y catas de chocolate?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>¡Absolutamente! Organizamos catas guiadas, talleres de chocolate y eventos corporativos. Contáctanos para conocer nuestras opciones y disponibilidad.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAT FLOTANTE -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <div class="chat-avatar">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="chat-info">
+                <h4>Soporte Cacao Andes</h4>
+                <p>En línea</p>
+            </div>
+            <button class="chat-close" id="closeChat">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <p>¡Hola! Soy Carlos, tu asesor personal. ¿En qué puedo ayudarte hoy?</p>
+            </div>
+        </div>
+        
+        <div class="chat-input">
+            <input type="text" placeholder="Escribe tu mensaje..." id="chatInput">
+            <button id="sendMessage">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- BOTÓN CHAT FLOTANTE -->
+    <div class="chat-button" id="chatButton">
+        <i class="fas fa-comments"></i>
+        <span>Chatea con nosotros</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cacao de los Andes</h3>
+                    <p>Chocolate artesanal colombiano desde 1940.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="historia.html">Nuestra historia</a></li>
+                        <li><a href="contactos.html">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="#">Guía de compra</a></li>
+                        <li><a href="#">Envíos y devoluciones</a></li>
+                        <li><a href="#">Preguntas frecuentes</a></li>
+                        <li><a href="#">Términos y condiciones</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Bogotá, Colombia</p>
+                    <p><i class="fas fa-phone"></i> +57 1 234-5678</p>
+                    <p><i class="fas fa-envelope"></i> hola@cacaoandes.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Cacao de los Andes. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/contactos.js"></script>
+    <script> src="js/chatbot.js"</script>
+</body>
+</html>

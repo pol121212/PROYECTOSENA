@@ -3,17 +3,284 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="estilo.css">
-    <title>chcoco</title>
+    <title>Inicio - Cacao de los Andes</title>
+    <meta name="description" content="Descubre el auténtico chocolate colombiano de altura. Cacao premium de los Andes con sabores únicos y tradición ancestral.">
+    
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <header>
-        <h1> sitio de inicio</h1>
-        <hr>
-        <a href="index.html" class="menu-boton">inicio</a>
-        <a href="producto.html" class="menu-boton">producto</a>
-        <a href="carrito.html" class="menu-boton">carrito</a>
-        <a href="cuenta.html" class="menu-boton">cuenta</a>
-    </header>
+    <!-- Fondo animado de chocolate -->
+    <div class="chocolate-background">
+        <div class="choco-wave choco-wave-1"></div>
+        <div class="choco-wave choco-wave-2"></div>
+        <div class="choco-wave choco-wave-3"></div>
+        <div class="choco-drip choco-drip-1"></div>
+        <div class="choco-drip choco-drip-2"></div>
+        <div class="choco-drip choco-drip-3"></div>
+        <div class="choco-bubbles"></div>
+        
+        <!-- Imágenes de chocolate flotantes -->
+        <div class="floating-choco floating-choco-1">🍫</div>
+        <div class="floating-choco floating-choco-2">🍪</div>
+        <div class="floating-choco floating-choco-3">🍬</div>
+        <div class="floating-choco floating-choco-4">🥮</div>
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">C</div>
+                    <div class="logo-text">Cacao de los Andes</div>
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="historia.html">Historia</a></li>
+                    <li><a href="contactos.html">Contacto</a></li>
+                    <li><a href="cuenta.html">Mi Cuenta</a></li>
+                    <li>
+                        <div class="cart-icon" onclick="window.location.href='carrito.html'">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </div>
+                    </li>
+                </ul>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CARRUSEL HERO -->
+    <div class="hero-slider">
+        <div class="slide slide-1 active">
+            <div class="slide-content">
+                <h1 class="slide-title">Auténtico Chocolate Colombiano</h1>
+                <p class="slide-subtitle">Descubre el sabor único del cacao de altura cultivado en las montañas andinas</p>
+                <a href="productos.html" class="btn">Explorar Productos</a>
+            </div>
+        </div>
+        
+        <div class="slide slide-2">
+            <div class="slide-content">
+                <h1 class="slide-title">Tradición Ancestral</h1>
+                <p class="slide-subtitle">Más de 80 años elaborando chocolate con métodos artesanales y amor</p>
+                <a href="historia.html" class="btn">Conoce Nuestra Historia</a>
+            </div>
+        </div>
+        
+        <div class="slide slide-3">
+            <div class="slide-content">
+                <h1 class="slide-title">Chocolate Premium</h1>
+                <p class="slide-subtitle">Selección de los mejores granos de cacao con denominación de origen</p>
+                <a href="productos.html" class="btn btn-outline">Ver Colección</a>
+            </div>
+        </div>
+        
+        <div class="slider-nav">
+            <div class="slider-dot active" data-slide="0"></div>
+            <div class="slider-dot" data-slide="1"></div>
+            <div class="slider-dot" data-slide="2"></div>
+        </div>
+        
+        <div class="slider-arrows">
+            <div class="arrow arrow-left">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="arrow arrow-right">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN BIENVENIDA -->
+    <section class="welcome">
+        <div class="container">
+            <div class="welcome-content">
+                <div class="welcome-text">
+                    <h2>Bienvenidos a <span>Cacao de los Andes</span></h2>
+                    <p>Desde 1940, nuestra familia se ha dedicado a cultivar y procesar el mejor cacao colombiano, respetando las tradiciones ancestrales y la biodiversidad de nuestras tierras.</p>
+                    <p>Nuestro chocolate es el resultado de un proceso cuidadoso que comienza en las montañas de los Andes, donde el clima y la altitud le otorgan al cacao unas características únicas de sabor y aroma.</p>
+                    <a href="historia.html" class="btn">Descubre Más</a>
+                </div>
+                
+                <div class="welcome-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="welcome-badge">
+                        <span>1940</span>
+                        <span>Años de tradición</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PRODUCTOS DESTACADOS -->
+    <section class="featured-products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nuestros Productos Destacados</h2>
+                <p>Descubre nuestra selección premium de chocolates artesanales con el auténtico sabor del cacao colombiano</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-cookie-bite"></i>
+                    </div>
+                    <div class="product-badges">
+                        <span class="badge award">Premiado</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chocolate Huila 70%</h3>
+                        <div class="product-origin">Región: Huila</div>
+                        <p class="product-description">Chocolate intenso con notas de frutos rojos y nueces.</p>
+                        <div class="product-price">$12.99 USD</div>
+                        <a href="productos.html" class="btn">Ver Detalles</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-cookie"></i>
+                    </div>
+                    <div class="product-badges">
+                        <span class="badge new">Nuevo</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chocolate Santander 85%</h3>
+                        <div class="product-origin">Región: Santander</div>
+                        <p class="product-description">Intenso y amargo con notas cítricas y de cacao puro.</p>
+                        <div class="product-price">$14.99 USD</div>
+                        <a href="productos.html" class="btn">Ver Detalles</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-cheese"></i>
+                    </div>
+                    <div class="product-badges">
+                        <span class="badge award">Premiado</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chocolate Blanco Amazonas</h3>
+                        <div class="product-origin">Región: Amazonas</div>
+                        <p class="product-description">Cremoso y dulce con notas de vainilla y caramelo.</p>
+                        <div class="product-price">$11.99 USD</div>
+                        <a href="productos.html" class="btn">Ver Detalles</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 3rem;">
+                <a href="productos.html" class="btn btn-outline">Ver Todos los Productos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN HISTORIA -->
+    <section class="our-story">
+        <div class="container">
+            <div class="story-content">
+                <div class="story-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-history"></i>
+                    </div>
+                </div>
+                
+                <div class="story-text">
+                    <h2>Nuestra Historia</h2>
+                    <p>Todo comenzó en 1940 cuando Don José María Rodríguez, nuestro fundador, decidió dedicar sus tierras al cultivo del cacao en las fértiles montañas del Huila.</p>
+                    <p>Con el paso de los años, fuimos perfeccionando nuestras técnicas de cultivo y procesamiento, siempre respetando las tradiciones y la naturaleza.</p>
+                    <p>Hoy, tres generaciones después, seguimos comprometidos con la calidad, el comercio justo y la sostenibilidad, ofreciendo los mejores chocolates con denominación de origen.</p>
+                    <a href="historia.html" class="btn">Conoce Más</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-box">
+                <h2>Únete a la Comunidad del Chocolate</h2>
+                <p>Suscríbete a nuestro newsletter y recibe recetas exclusivas, descuentos especiales y noticias sobre el mundo del cacao.</p>
+                
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Tu correo electrónico" required>
+                    <button type="submit" class="btn">Suscribirse</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cacao de los Andes</h3>
+                    <p>Chocolate artesanal colombiano desde 1940.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Productos</h3>
+                    <ul>
+                        <li><a href="productos.html">Chocolate Negro</a></li>
+                        <li><a href="productos.html">Chocolate con Leche</a></li>
+                        <li><a href="productos.html">Chocolate Blanco</a></li>
+                        <li><a href="productos.html">Ediciones Especiales</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="#">Guía de Compra</a></li>
+                        <li><a href="#">Envíos</a></li>
+                        <li><a href="#">Devoluciones</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Bogotá, Colombia</p>
+                    <p><i class="fas fa-phone"></i> +57 1 234-5678</p>
+                    <p><i class="fas fa-envelope"></i> hola@cacaoandes.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Cacao de los Andes. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/inicio.js"></script>
 </body>
 </html>
